@@ -1,50 +1,136 @@
-# Welcome to your Expo app 👋
+# 🌸 MazeFlow
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+**Собери путь. Найди решение.**
 
-## Get started
+MazeFlow — игра-головоломка с мягкой пастельной палитрой, в которой нужно соединить старт и финиш, поворачивая плитки с дорожками. Простая механика, немного пространственного мышления и атмосфера весеннего сада.
 
-1. Install dependencies
+Проект создаётся на **React Native и Expo**. Сейчас это ранний прототип с одним уровнем: основная механика уже написана, а впереди — развитие игрового процесса, визуального оформления и системы прогресса.
 
-   ```bash
-   npm install
-   ```
+## 🧩 Как играть
 
-2. Start the app
+1. Найди зелёную точку старта 🟢 и клетку финиша 🏁.
+2. Нажимай на плитки, чтобы поворачивать их на 90°.
+3. Соедини участки дорожки в непрерывный путь от старта до финиша.
+4. Когда путь будет собран, появится сообщение о победе.
 
-   ```bash
-   npx expo start
-   ```
+На поле встречаются прямые участки, повороты, Т-образные развилки и перекрёстки. Старт и финиш закреплены, а пустые клетки не участвуют в построении пути.
 
-In the output, you'll find options to open the app in a
+## 🌿 Что уже реализовано
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+- Игровое поле **5 × 5** с одним заранее заданным уровнем.
+- Поворот доступных плиток нажатием.
+- Проверка соединений между соседними плитками и достижимости финиша.
+- Сообщение об успешном прохождении.
+- Оформление **Spring Garden**: молочный фон и нежные зелёные оттенки.
+- Расчёт размера клеток с учётом размеров экрана.
+- Разделение кода на игровую логику, описание уровней и компоненты отображения.
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+Также подготовлены палитра **Sakura** и отдельные компоненты отрисовки на **React Native Skia**. Пока они не подключены к основному игровому полю: текущий экран отображает дорожки текстовыми символами.
 
-## Get a fresh project
+## ✨ Планы развития
 
-When you're ready, run:
+Ниже — намеченные направления развития. Эти возможности пока не реализованы; порядок работы может меняться.
+
+### Игровой процесс
+
+- [ ] Добавить новые уровни с постепенным повышением сложности.
+- [ ] Сделать экран выбора уровней и переход к следующему после победы.
+- [ ] Добавить перезапуск уровня и отмену последнего хода.
+- [ ] Показывать количество ходов.
+- [ ] Разработать подсказки для сложных головоломок.
+- [ ] Добавить короткое обучение при первом запуске.
+
+### Атмосфера и оформление
+
+- [ ] Подключить графическую отрисовку дорожек вместо текстовых символов.
+- [ ] Добавить плавные анимации поворота плиток и завершения уровня.
+- [ ] Подсвечивать соединённый путь.
+- [ ] Сделать переключение между темами Spring Garden и Sakura.
+- [ ] Добавить звуки и тактильный отклик с возможностью отключения.
+- [ ] Доработать расположение поля для разных размеров экранов.
+
+### Прогресс и качество
+
+- [ ] Сохранять пройденные уровни и настройки на устройстве.
+- [ ] Добавить главное меню и экран настроек.
+- [ ] Покрыть игровую логику тестами.
+- [ ] Проверить доступность интерфейса и удобство управления.
+- [ ] Протестировать приложение на Android, iOS и в браузере.
+- [ ] Подготовить иконку, экран загрузки и сборки для публикации.
+
+## 🛠 Технологии
+
+| Технология | Назначение |
+| --- | --- |
+| React Native | Компоненты интерфейса приложения |
+| Expo SDK 54 | Инструменты разработки и запуска |
+| React 19 и TypeScript | Компоненты и типизация |
+| Expo Router | Маршрутизация экранов |
+| React Native Skia | Подготовленные компоненты графической отрисовки |
+
+Версии и команды проекта определяются в `package.json`.
+
+## 🚀 Локальный запуск
+
+Понадобятся Node.js и npm. Для запуска на мобильной платформе также потребуется подходящий симулятор, эмулятор или устройство с совместимым Expo-клиентом.
+
+Установи зависимости из корня проекта:
 
 ```bash
-npm run reset-project
+npm install
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Запусти сервер разработки:
 
-## Learn more
+```bash
+npm start
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+Команды для отдельных платформ:
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+```bash
+npm run android
+npm run ios
+npm run web
+```
 
-## Join the community
+Для iOS Simulator необходимы macOS и Xcode, для Android Emulator — настроенный Android SDK и эмулятор.
 
-Join our community of developers creating universal apps.
+Наличие команд запуска не означает, что все платформы уже протестированы: проверка совместимости входит в план развития.
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## 📁 Структура проекта
+
+```text
+app/
+├── _layout.tsx          # Корневой layout и навигация
+└── index.tsx            # Точка входа на игровой экран
+src/
+├── screens/
+│   └── GameScreen.tsx   # Экран игры
+└── game/
+    ├── engine/         # Состояние игры, повороты и проверка пути
+    ├── levels/         # Описание уровней
+    ├── renderer/       # Игровое поле и компоненты отрисовки
+    ├── themes/         # Цветовые палитры
+    └── types/          # Типы клеток, сетки и направлений
+```
+
+## 🔎 Проверки
+
+Проверка стиля и правил кода:
+
+```bash
+npm run lint
+```
+
+Проверка типов:
+
+```bash
+npx tsc --noEmit
+```
+
+Автоматические тесты игрового процесса пока не добавлены.
+
+---
+
+*MazeFlow — от одного небольшого лабиринта к коллекции уютных головоломок.*
